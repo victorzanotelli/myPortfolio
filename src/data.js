@@ -102,6 +102,15 @@ export const content = {
         code: 'https://github.com/victorzanotelli/BSRace-remake-for-speedRun',
         demo: '',
       },
+      {
+        title: 'Rabbit Hell Survivor',
+        context: "Jeu d'équipe développé avec le studio 15yearsbetween : un survivor-like en pixel art où une carotte et ses prédateurs apprivoisés affrontent des hordes de lapins sanguinaires.",
+        objective: "Créer un jeu complet et jouable : 11 compagnons répartis en 4 éléments qui évoluent et fusionnent, 7 types de lapins dont 3 boss, une carte de 8192 × 8192 px, et un environnement de développement identique pour toute l'équipe, sous Windows comme sous Linux.",
+        skills: ['Java 21', 'libGDX', 'Gradle', 'Docker', 'Git', 'Travail en équipe', 'Game design'],
+        reflection: "Développer un jeu à plusieurs m'a appris à organiser le code et les outils pour que chacun puisse travailler sur la même base. Mettre en place un conteneur Docker commun a demandé du temps au départ, mais il a évité les problèmes du type « ça marche sur ma machine ».",
+        code: 'https://github.com/15yearsbetween/RabbitsHellSurvivor',
+        demo: '',
+      },
     ],
 
     // Le texte peut contenir des balises <strong>
@@ -213,6 +222,15 @@ export const content = {
         skills: ['JavaScript', 'Python', 'Determinism testing', 'Working with existing code'],
         reflection: "Working on another developer's code taught me to understand an existing project before changing it. The hardest part was determinism: virtual time, seeded randomness and a deterministic physics engine, so that the same inputs always give exactly the same race, on Windows as well as on Linux.",
         code: 'https://github.com/victorzanotelli/BSRace-remake-for-speedRun',
+        demo: '',
+      },
+      {
+        title: 'Rabbit Hell Survivor',
+        context: 'A team game made with the 15yearsbetween studio: a pixel-art survivor-like in which a carrot and its tamed predators fight off hordes of bloodthirsty rabbits.',
+        objective: 'Build a complete, playable game: 11 companions across 4 elements that evolve and fuse, 7 kinds of rabbits including 3 bosses, an 8192 × 8192 px map, and an identical development environment for the whole team, on Windows and Linux alike.',
+        skills: ['Java 21', 'libGDX', 'Gradle', 'Docker', 'Git', 'Teamwork', 'Game design'],
+        reflection: 'Making a game as a team taught me to organize the code and the tools so that everyone can work on the same base. Setting up a shared Docker container took time at first, but it avoided “it works on my machine” problems.',
+        code: 'https://github.com/15yearsbetween/RabbitsHellSurvivor',
         demo: '',
       },
     ],
