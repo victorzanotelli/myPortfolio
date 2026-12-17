@@ -7,7 +7,7 @@ const { t } = useSite()
 <template>
   <section class="container-x page">
     <header class="page-head">
-      <p class="eyebrow">{{ t.experiencesPage.eyebrow }}</p>
+      <p v-if="t.experiencesPage.eyebrow" class="eyebrow">{{ t.experiencesPage.eyebrow }}</p>
       <h1 class="title">{{ t.experiencesPage.title }}</h1>
       <p class="intro">{{ t.experiencesPage.intro }}</p>
     </header>

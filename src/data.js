@@ -18,39 +18,39 @@ export const paths = {
 }
 
 export const content = {
-  // ───────────── Version française · thème Zalem ─────────────
+  // ───────────── Version française · thème Le Grand Bleu ─────────────
   fr: {
-    theme: 'zalem',
-    brandTag: '// Zalem',
+    theme: 'bleu',
+    brandTag: '',
     pages: { home: 'Accueil', projects: 'Projets', journey: 'Parcours', experiences: 'Expériences', contact: 'Contact' },
     switchLabel: 'English',
     switchTitle: 'Voir la version anglaise',
     portal: 'Retour au portail',
     menu: 'Menu',
     close: 'Fermer',
-    footer: 'assemblé à la main, pièce par pièce.',
+    footer: '',
 
     home: {
-      eyebrow: 'Fragment récupéré · 2026-2027',
+      eyebrow: '',
       // Phrase d'accroche : la partie du milieu est mise en valeur
       title: ['L’intelligence sans capacité d’action est impuissante,', 'la force sans intelligence', 'est dangereuse.'],
       intro: "Pendant plus de 10 années en restauration, j'ai travaillé à de nombreux postes et dans différents établissements, en France et à l'étranger. Cette expérience, qui suppose un fort engagement physique et mental, m'a amené à développer mon adaptabilité, ma créativité et mon autonomie.",
-      cta: 'Fouiller mes projets',
+      cta: 'Plonger',
       contact: 'Me contacter',
-      next: 'Où creuser ensuite ?',
-      caption: 'Victor, en état de marche',
+      next: 'Continuer la descente',
+      caption: '',
       notes: {
-        projects: (n) => `${n} trouvailles à fouiller`,
-        journey: () => 'Les pièces que j’ai assemblées',
-        experiences: (n) => `${n} chantiers hors programme`,
-        contact: () => 'Signal ouvert, réponds-moi',
+        projects: (n) => `${n} projets réalisés`,
+        journey: () => 'Ce que j’apprends cette année',
+        experiences: (n) => `${n} expériences hors programme`,
+        contact: () => 'Écris-moi',
       },
     },
     projectsPage: {
-      eyebrow: 'Étape 01 · Trouvailles',
+      eyebrow: '',
       title: 'Projets réalisés',
-      intro: 'Chaque projet est une pièce que j’ai récupérée, réparée et fait tourner.',
-      kicker: 'Pièce n°',
+      intro: '',
+      kicker: '',
       context: 'Contexte',
       objective: 'Objectif',
       skills: 'Compétences',
@@ -61,19 +61,19 @@ export const content = {
       demoMissing: 'Lien de démo à ajouter',
     },
     journeyPage: {
-      eyebrow: 'Étape 02 · Évolution des compétences',
+      eyebrow: '',
       title: 'Mon parcours cette année',
       next: 'Prochaine étape',
     },
     experiencesPage: {
-      eyebrow: 'Étape 03 · Activités hors programme',
+      eyebrow: '',
       title: 'Autres expériences',
-      intro: 'Le code n’est pas le seul atelier : ces expériences m’ont appris à organiser, à m’adapter et à travailler avec les autres.',
+      intro: 'Le code n’est pas le seul terrain d’apprentissage : ces expériences m’ont appris à organiser, à m’adapter et à travailler avec les autres.',
     },
     contactPage: {
-      eyebrow: 'Étape 04 · Canal de contact',
+      eyebrow: '',
       title: 'Entrer en communication',
-      intro: 'Une question, un projet, un stage ? Envoie un signal, je réponds.',
+      intro: 'Une question, un projet, une alternance ? Écris-moi, je réponds.',
       emailLabel: 'E-mail',
       cv: 'Télécharger mon CV (PDF)',
       formEmail: 'Ton adresse e-mail',

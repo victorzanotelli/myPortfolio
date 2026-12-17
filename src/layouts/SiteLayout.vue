@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useSite } from '../useSite'
+import DeepSea from '../components/DeepSea.vue'
 
 const { route, t, link, switchPath, profile } = useSite()
 const menuOpen = ref(false)
@@ -12,6 +13,8 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 
 <template>
   <div class="site" :data-theme="t.theme">
+    <!-- Le Grand Bleu : l'océan, la lumière et le plongeur derrière le contenu -->
+    <DeepSea v-if="t.theme === 'bleu'" />
     <a href="#contenu" class="skip-link">{{ t.pages.home }} ↓</a>
 
     <header class="site-header">
@@ -56,7 +59,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false })
 
     <footer class="site-footer">
       <div class="container-x footer-inner">
-        <p>© {{ year }} {{ profile.name }} — {{ t.footer }}</p>
+        <p>© {{ year }} {{ profile.name }}<template v-if="t.footer"> — {{ t.footer }}</template></p>
         <RouterLink to="/" class="link">⟲ {{ t.portal }}</RouterLink>
       </div>
     </footer>

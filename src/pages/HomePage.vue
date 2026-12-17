@@ -18,7 +18,7 @@ const destinations = computed(() => {
   <div>
     <section class="container-x hero">
       <div class="hero-text">
-        <p class="eyebrow">{{ t.home.eyebrow }}</p>
+        <p v-if="t.home.eyebrow" class="eyebrow">{{ t.home.eyebrow }}</p>
         <h1 class="title hero-title">
           {{ t.home.title[0] }}
           <em>{{ t.home.title[1] }}</em>

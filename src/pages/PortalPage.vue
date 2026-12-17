@@ -141,12 +141,12 @@ const hovered = ref(null)
 .door-label-fr {
   left: 3.5%;
   bottom: 6%;
-  font-family: "Chakra Petch", sans-serif;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
   color: #f2f2f2;
   text-shadow: 0 1px 10px #000c;
 }
-.door-label-fr small, .door-label-fr cite { font-family: "Space Mono", monospace; }
+.door-label-fr small, .door-label-fr cite { font-family: "Manrope", sans-serif; }
 
 .door-label-en {
   right: 3.5%;
@@ -176,7 +176,7 @@ const hovered = ref(null)
   text-transform: uppercase;
 }
 .choice-fr {
-  font-family: "Chakra Petch", sans-serif;
+  font-family: "Instrument Serif", Georgia, serif;
   color: #f2f2f2;
   background: #1c1c1e;
   border: 1px solid #3a3a3d;
