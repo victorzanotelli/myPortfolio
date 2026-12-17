@@ -7,9 +7,9 @@ const { t } = useSite()
 <template>
   <section class="container-x page">
     <header class="page-head">
-      <p class="eyebrow">{{ t.projectsPage.eyebrow }}</p>
+      <p v-if="t.projectsPage.eyebrow" class="eyebrow">{{ t.projectsPage.eyebrow }}</p>
       <h1 class="title">{{ t.projectsPage.title }}</h1>
-      <p class="intro">{{ t.projectsPage.intro }}</p>
+      <p v-if="t.projectsPage.intro" class="intro">{{ t.projectsPage.intro }}</p>
     </header>
 
     <div class="grid gap-6 md:grid-cols-2">

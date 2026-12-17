@@ -17,7 +17,7 @@ function sendEmail() {
 <template>
   <section class="container-x page">
     <header class="page-head">
-      <p class="eyebrow">{{ t.contactPage.eyebrow }}</p>
+      <p v-if="t.contactPage.eyebrow" class="eyebrow">{{ t.contactPage.eyebrow }}</p>
       <h1 class="title">{{ t.contactPage.title }}</h1>
       <p class="intro">{{ t.contactPage.intro }}</p>
     </header>

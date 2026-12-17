@@ -4,12 +4,14 @@
   Deux mondes, une seule structure.
   Les pages utilisent des classes communes (.card, .title, .btn…)
   et chaque thème leur donne son apparence :
-    [data-theme="zalem"] → version française, étrange et vivante
+    [data-theme="bleu"]  → version française, Le Grand Bleu (une descente dans les profondeurs)
     [data-theme="brave"] → version anglaise, ordonnée et lumineuse
 */
 
 @layer base {
-  html, body { margin: 0; min-width: 320px; background: #0a0a0b; }
+  html { background: #0a0a0b; }
+  /* Le body reste transparent pour laisser voir les décors placés derrière le contenu */
+  body { margin: 0; min-width: 320px; background: transparent; }
   button, input, textarea { font: inherit; }
   a { color: inherit; }
   :focus-visible { outline: 2px dashed var(--accent, #999); outline-offset: 3px; }
@@ -134,98 +136,82 @@
   .footer-inner p { margin: 0; }
 }
 
-/* ───────────────────── ZALEM · étrange et vivant ───────────────────── */
+/* ─────────────── LE GRAND BLEU · une descente dans les profondeurs ───────────────
+   L'eau, la lumière et le plongeur sont dans src/components/DeepSea.vue.
+   Ici : le contenu, posé sur des panneaux de verre dépoli. */
 @layer components {
-  [data-theme="zalem"] {
+  [data-theme="bleu"] {
     color-scheme: dark;
-    --bg: #14100d;
-    --panel: #1f1813;
-    --panel2: #2a2019;
-    --band: #18120e;
-    --header-bg: #14100dd9;
-    --text: #f1e5d0;
-    --muted: #b8a68d;
-    --line: #4a3627;
-    --accent: #e2572c;
-    --accent2: #33e3c6;
-    --accent3: #ff4f9a;
-    --on-accent: #14100d;
-    --selection: #ff4f9a55;
-    --timeline-style: dashed;
-    --font-display: "Chakra Petch", sans-serif;
-    --font-body: "Space Grotesk", sans-serif;
-    --font-label: "Space Mono", monospace;
-
-    /* Lueurs de rouille et de néon, grain de métal */
-    background-image:
-      radial-gradient(55rem 28rem at 92% -8%, #e2572c26, transparent 62%),
-      radial-gradient(40rem 30rem at -8% 108%, #33e3c616, transparent 60%),
-      radial-gradient(#ffffff09 1px, transparent 1px);
-    background-size: auto, auto, 5px 5px;
+    --bg: transparent;
+    --panel: rgba(3, 28, 52, .42);
+    --panel2: rgba(0, 10, 22, .3);
+    --band: transparent;
+    --header-bg: rgba(2, 30, 56, .5);
+    --text: #eaf6ff;
+    --muted: #a9cbe0;
+    --line: rgba(170, 225, 255, .22);
+    --accent: #ffffff;
+    --accent2: #8ae6ff;
+    --accent3: #8ae6ff;
+    --on-accent: #063a63;
+    --selection: #8ae6ff55;
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+    --font-label: "Manrope", system-ui, sans-serif;
+    --rope: clamp(22px, 6vw, 84px);
   }
 
-  /* Bandes de danger sous l'en-tête et au-dessus du pied de page */
-  [data-theme="zalem"] .site-header::after,
-  [data-theme="zalem"] .site-footer::before {
-    content: ""; display: block; height: 6px;
-    background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, transparent 10px 20px);
-    opacity: .85;
+  /* Le contenu laisse la place à la ligne de descente, à gauche */
+  [data-theme="bleu"] .container-x { padding-left: calc(var(--rope) + 34px); }
+
+  /* Pas de texte décoratif : seulement les couleurs et la lumière */
+  [data-theme="bleu"] .eyebrow,
+  [data-theme="bleu"] .card-kicker,
+  [data-theme="bleu"] .brand-tag,
+  [data-theme="bleu"] .photo figcaption { display: none; }
+
+  [data-theme="bleu"] .site-header { backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  [data-theme="bleu"] .brand { font-size: 1.65rem; letter-spacing: .02em; }
+  [data-theme="bleu"] .nav-link { opacity: .85; border-bottom: 1px solid transparent; padding-bottom: .15rem; }
+  [data-theme="bleu"] .nav-link:hover, [data-theme="bleu"] .nav-link.router-link-active { opacity: 1; border-color: var(--accent2); }
+  [data-theme="bleu"] .nav-switch, [data-theme="bleu"] .menu-btn { border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; }
+  [data-theme="bleu"] .nav-switch:hover { border-color: var(--accent2); }
+  [data-theme="bleu"] .nav { border-radius: 14px; background: rgba(2, 30, 56, .9); }
+  @media (min-width: 768px) { [data-theme="bleu"] .nav { background: none; } }
+
+  [data-theme="bleu"] .title { font-weight: 400; color: #fff; text-shadow: 0 2px 24px rgba(0, 40, 80, .4); }
+  [data-theme="bleu"] .title em { font-style: italic; color: #f0fcff; }
+  [data-theme="bleu"] .section-title, [data-theme="bleu"] .card-title, [data-theme="bleu"] .dest-label { font-weight: 400; }
+  [data-theme="bleu"] .intro { color: #fff; font-weight: 500; text-shadow: 0 1px 14px rgba(0, 45, 85, .75), 0 0 2px rgba(0, 45, 85, .6); }
+
+  [data-theme="bleu"] .btn { border-radius: 999px; }
+  [data-theme="bleu"] .btn:hover { background: var(--accent2); }
+  [data-theme="bleu"] .link { text-decoration-color: var(--accent2); }
+  [data-theme="bleu"] .link:hover { color: var(--accent2); }
+
+  /* Panneaux de verre dépoli */
+  [data-theme="bleu"] .card {
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform .3s, border-color .3s;
   }
-  [data-theme="zalem"] .site-footer { border-top: 0; }
+  [data-theme="bleu"] .card:hover { border-color: rgba(138, 230, 255, .5); }
+  [data-theme="bleu"] li > .dest:hover { transform: translateY(-3px); }
+  [data-theme="bleu"] .tag { border-radius: 999px; background: rgba(138, 230, 255, .12); border: 1px solid rgba(138, 230, 255, .28); color: #d7f6ff; }
+  [data-theme="bleu"] .note { border-radius: 12px; }
+  [data-theme="bleu"] .next-step { border-color: rgba(138, 230, 255, .45); }
+  [data-theme="bleu"] .field { border-radius: 10px; background: rgba(0, 10, 22, .35); }
+  [data-theme="bleu"] .band { border-top: 0; }
+  [data-theme="bleu"] .timeline-dot { border-radius: 50%; box-shadow: 0 0 12px var(--accent2); background: var(--accent2); }
 
-  [data-theme="zalem"] .brand { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
-  [data-theme="zalem"] .brand-tag { font-family: var(--font-label); font-size: .8rem; font-weight: 400; color: var(--accent2); }
-  [data-theme="zalem"] .nav-link, [data-theme="zalem"] .nav-switch { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
-  [data-theme="zalem"] .nav-link:hover { color: var(--accent3); }
-  [data-theme="zalem"] .nav-link.router-link-active { color: var(--accent); }
-  [data-theme="zalem"] .nav-link.router-link-active::before { content: "▸ "; }
-  [data-theme="zalem"] .nav-switch { padding: .3rem .6rem; border: 1px dashed var(--accent2); color: var(--accent2); }
-  [data-theme="zalem"] .nav-switch:hover { background: var(--accent2); color: var(--bg); }
-  [data-theme="zalem"] .menu-btn { font-family: var(--font-label); text-transform: uppercase; font-size: .8rem; border-color: var(--accent); }
-
-  [data-theme="zalem"] .eyebrow::before { content: "▚ "; color: var(--accent3); }
-  [data-theme="zalem"] .title { font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
-  [data-theme="zalem"] .title em { color: var(--accent); text-shadow: 3px 0 #33e3c699, -3px 0 #ff4f9a99; }
-  [data-theme="zalem"] .section-title { text-transform: uppercase; }
-
-  [data-theme="zalem"] .btn {
-    font-family: var(--font-label); text-transform: uppercase; font-size: .85rem; letter-spacing: .04em;
-    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
-  }
-  [data-theme="zalem"] .btn:hover { background: var(--accent2); }
-  [data-theme="zalem"] .link:hover { color: var(--accent3); }
-
-  /* Cartes découpées comme des plaques de métal, légèrement de travers */
-  [data-theme="zalem"] .card {
-    border-left: 4px solid var(--accent);
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-    transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), border-color .3s;
-  }
-  [data-theme="zalem"] .card:nth-child(odd), [data-theme="zalem"] li:nth-child(odd) > .card { transform: rotate(-.6deg); }
-  [data-theme="zalem"] .card:nth-child(even), [data-theme="zalem"] li:nth-child(even) > .card { transform: rotate(.5deg); }
-  [data-theme="zalem"] .card:hover, [data-theme="zalem"] li > .card:hover { transform: rotate(0) translateY(-4px); border-left-color: var(--accent2); }
-  [data-theme="zalem"] .card-kicker { color: var(--accent2); }
-  [data-theme="zalem"] .card-kicker::before { content: "#"; color: var(--accent3); margin-right: .15em; }
-  [data-theme="zalem"] .card-title { font-weight: 700; text-transform: uppercase; }
-  [data-theme="zalem"] .tag { font-family: var(--font-label); font-size: .78rem; color: var(--accent2); border: 1px dashed #33e3c680; }
-  [data-theme="zalem"] .tag:nth-child(3n) { color: var(--accent3); border-color: #ff4f9a80; }
-  [data-theme="zalem"] .note { border-left: 3px solid var(--accent3); }
-  [data-theme="zalem"] .next-step { border-left-color: var(--accent3); }
-  [data-theme="zalem"] .dest-label { text-transform: uppercase; font-weight: 700; }
-
-  [data-theme="zalem"] .timeline-dot { transform: rotate(45deg); box-shadow: 0 0 0 4px var(--bg), 0 0 12px var(--accent); }
-
-  [data-theme="zalem"] .photo { position: relative; transform: rotate(-2deg); }
-  [data-theme="zalem"] .photo img { border: 2px solid var(--accent); filter: sepia(.35) contrast(1.1); }
-  [data-theme="zalem"] .photo::after {
-    content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; pointer-events: none;
-    background: repeating-linear-gradient(0deg, #00000033 0 2px, transparent 2px 4px);
-  }
-  [data-theme="zalem"] .photo figcaption { color: var(--accent2); }
-  [data-theme="zalem"] .photo figcaption::after { content: "_"; animation: blink 1.1s steps(1) infinite; }
+  /* Portrait rond, éclairé par la surface */
+  [data-theme="bleu"] .photo { position: relative; }
+  [data-theme="bleu"] .photo img { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 6px rgba(255, 255, 255, .18), 0 30px 60px -30px rgba(0, 20, 40, .8); }
+  [data-theme="bleu"] .site-footer { border-top: 1px solid var(--line); }
 
   @media (min-width: 768px) {
-    [data-theme="zalem"] .hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 4rem; padding-block: 5rem 6rem; }
+    [data-theme="bleu"] .hero { grid-template-columns: minmax(0, 1fr) 290px; gap: 4rem; padding-block: 6rem 7rem; }
   }
 }
 
